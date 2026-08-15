@@ -55,6 +55,14 @@ jobs:
           if [ -d "$BUNDLE" ]; then
             cp -R "$BUNDLE" "$APP/Contents/Resources/"
           fi
+          # Ship the Claude-Code channel-shim (B4) so the in-app
+          # "Proactive push (Claude Code)" Settings section resolves a
+          # real Bundle.main path instead of the "shim not bundled" note.
+          # Mirrors the e2e harness's bundling step.
+          if [ -d "channel/dist" ]; then
+            mkdir -p "$APP/Contents/Resources/channel/dist"
+            cp -R channel/dist/. "$APP/Contents/Resources/channel/dist/"
+          fi
 
       - name: Ad-hoc codesign
         run: codesign --sign - --deep --force --verbose uZora.app

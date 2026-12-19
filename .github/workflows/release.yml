@@ -1,9 +1,11 @@
 name: Release
 
+# Releases are built, signed (Developer ID) and notarized on the operator's Mac with
+# scripts/release-signed.sh (decision D53, 2026-12-20: the certificate never leaves that Mac).
+# This workflow no longer runs on tags, so a tag can never replace a signed release with an
+# ad-hoc one; it stays for a manual unsigned test build only.
 on:
-  push:
-    tags:
-      - "v*.*.*"
+  workflow_dispatch:
 
 permissions:
   contents: write

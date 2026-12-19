@@ -15,7 +15,10 @@ let package = Package(
         .executableTarget(
             name: "uZora",
             path: "Sources/uZora",
-            exclude: ["Support/Info.plist"],
+            exclude: ["Support/Info.plist", "Support/AppIcon.icns",
+                      // The catalogue mirrors the .lproj tables (90 keys each); since Swift 6.4
+                      // compiling both writes the same Localizable.strings twice and fails.
+                      "Resources/Localizable.xcstrings"],
             resources: [
                 .process("Resources"),
             ],

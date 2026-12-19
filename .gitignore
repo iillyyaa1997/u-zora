@@ -9,3 +9,4 @@ xcuserdata/
 
 # Internal dev handoff (not for the public release)
 HANDOFF.md
+dist-signed/
